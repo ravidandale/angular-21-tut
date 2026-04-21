@@ -1,0 +1,31 @@
+<h1>Fetch component work</h1>
+
+<form #useForm="ngForm" (ngSubmit)="addUser(useForm.value)">
+  <input type="text" placeholder="enter name" name="name" [ngModel]="selectedUser?.name">
+  <br><br>
+
+  <input type="text" placeholder="enter email" name="email" [ngModel]="selectedUser?.email">
+  <br><br>
+  <input type="text" placeholder="enter age" name="age" [ngModel]="selectedUser?.age">
+  <br><br>
+  @if(!selectedUser){
+  <button>Add User</button>
+
+  }
+  @else{
+  <button>Update User</button>
+  }
+</form>
+
+@for (items of users; track items.id) {
+
+<ul>
+  <li><b>Name :</b> {{items.name}}</li>
+  <li><b>Age :</b> {{items.age}}</li>
+  <li><b>Email :</b> {{items.email}}</li>
+  <li><button (click)="deleteUser(items.id)">Delete</button></li>
+
+  <li><button (click)="selectUser(items.id)">Update User</button></li>
+</ul>
+
+}

@@ -1,0 +1,165 @@
+<h1>{{ title() }}</h1>
+<button routerLink="/fetch">Go to Fetch Page</button>
+<router-outlet></router-outlet>
+
+<!-- <app-profiles>
+
+</app-profiles> -->
+
+<section class="topic">
+  <app-header></app-header>
+  <router-outlet />
+</section>
+
+
+
+
+<section class="topic">
+  <h2>Counter</h2>
+  <app-counter></app-counter>
+</section>
+
+<section class="topic">
+  <h2>Events</h2>
+  <app-events></app-events>
+</section>
+
+<section class="topic">
+  <h2>Loop / Array</h2>
+  <app-loop></app-loop>
+</section>
+
+<section class="topic">
+  <h2>Signals</h2>
+  <app-signals></app-signals>
+</section>
+
+<section class="topic">
+  <h2>2 Way Bonding</h2>
+  <app-two-way-binding></app-two-way-binding>
+</section>
+
+<section class="topic">
+  <h2 style="text-align: center;">TO DO LIST</h2>
+  <app-to-do-list></app-to-do-list>
+</section>
+
+<section class="topic">
+  <h2 style="text-align: center;">Dynamic Styling</h2>
+  <app-dyanamic-styling></app-dyanamic-styling>
+</section>
+
+<section class="topic">
+  <h2 style="text-align: center;">Directive </h2>
+  <app-directive></app-directive>
+</section>
+
+
+
+
+
+
+
+<section class="topic">
+  <app-reactive-form></app-reactive-form>
+</section>
+
+<section class="topic">
+  <app-template-forms></app-template-forms>
+</section>
+
+
+<section class="topic">
+  <h2>Pass Data to the child component</h2>
+  <app-user [user]="userName" city="Pune"></app-user>
+
+  <select #item (change)="onUserChange(item.value)">
+    <option value="Ravi">Ravi</option>
+    <option value="Vir">Vir</option>
+    <option value="Air">Air</option>
+    <option value="Avi">Avi</option>
+  </select>
+
+</section>
+
+<section class="topic">
+
+
+  @for (student of students; track student) {
+
+  <app-reuse-component [student]="student"></app-reuse-component>
+
+
+
+  }
+</section>
+
+<section class="topic">
+  <app-pipes-and-custom-pipes></app-pipes-and-custom-pipes>
+</section>
+
+<!-- Serives Code
+
+<section class="topic">
+  <button (click)="getProductData()">Get Data..!!</button>
+
+  @for (item of productData; track item) {
+
+    <h1>Product Name is : {{item.name}}</h1>
+    <h1>Product Company is : {{item.Company}}</h1>
+    <h1>Product Price is : {{item.Price}}</h1>
+<h1>---------------------------------</h1>
+  }
+</section> -->
+
+
+<section class="topic">
+
+  <h1>Api Call</h1>
+
+  @for (items of productData; track items.id) {
+
+    <ul>
+      <li><b>Name :</b> {{items.title}}</li>
+      <li><b>Description :</b> {{items.description}}</li>
+      <li><b>Category :</b> {{items.category}}</li>
+      <li><b>Price :</b> {{items.price}}</li>
+      <li><img [src]="items.thumbnail" alt=""></li>
+    </ul>
+
+  }
+
+</section>
+
+<section class="topic">
+
+  <h1>Api Call</h1>
+
+
+  @for (items of users; track items.id) {
+
+    <ul>
+      <li><b>Name :</b> {{items.name}}</li>
+      <li><b>Age :</b> {{items.age}}</li>
+      <li><b>Email :</b> {{items.email}}</li>
+
+    </ul>
+
+  }
+
+<a routerLink="/fetch">Go to Fetch Page</a>
+<router-outlet></router-outlet>
+</section>
+
+<section class="topic">
+
+  <a routerLink="/admin">Go To Admin Page</a>
+ <router-outlet></router-outlet>
+</section>
+
+
+<section class="topic">
+
+</section>
+<h2> </h2>
+<br><br>

@@ -1,0 +1,57 @@
+<p>reactive-form works!</p>
+<!-- 
+<form action="" method="post">
+    <input type="text" placeholder="Enter Name" [formControl]="name">
+    <br>
+    <br>
+
+    <input type="text" placeholder="Enter Password" [formControl]="password">
+
+    <br><br>
+
+    <button type="button" (click)="displayValue()">Login</button>
+<br>
+        <!-- <button type="button" (click)="setValues()">Set Values in Fields</button> -->
+
+
+<!-- <h2>{{name.value}}</h2>
+
+<h2>{{password.value}}</h2>
+</form> -->
+
+<br>
+<br>
+<h2>----------form grouping------</h2>
+
+<form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+    <input type="text" placeholder="enters the name" formControlName="name">
+
+    <span *ngIf="name?.hasError('required')">Name is Required</span>
+
+    <span class="error" *ngIf="name?.invalid && (name?.dirty || name?.touched)">Provide User Name</span>
+
+    <br><br>
+    <input type="text" placeholder=" Enter the Password" formControlName="password">
+    
+    <span *ngIf="password?.hasError('required')">Password is Required</span>
+    <span class="error" *ngIf="password?.invalid && (password?.dirty || password?.touched)">Please Enters the Valid
+        Password</span>
+
+    <br><br>
+
+    <input type="text" placeholder="Enter the email" formControlName="email">
+
+
+    <span *ngIf="email?.hasError('required')">Email is Required</span>
+
+
+    <span class="error" *ngIf="email?.invalid && (email?.dirty || email?.touched)">Please Enters the Valid Email</span>
+
+    <br><br>
+    <button>submit</button>
+    <!-- <button type="button" (click)="setVal()">Set Value</button> -->
+</form>
+<!-- 
+<h1>{{this.profileForm.value.emails}}</h1>
+<h1>{{this.profileForm.value.names}}</h1>
+<h1>{{ this.profileForm.value.passwords}}</h1> -->

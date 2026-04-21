@@ -1,0 +1,17 @@
+<div class="todo-container">
+
+
+  <div class="input-section">
+    <input type="text" [(ngModel)]="task" placeholder="Enter new task" />
+    <button (click)="addTask()">Add</button>
+  </div>
+
+  @for(item of taskList; track item.id){
+    <ul class="task-list">
+      <li>
+        <span>{{item.task}}</span>
+        <button (click)="deleteTask(item.id)">Delete</button>
+      </li>
+    </ul>
+  }
+</div>

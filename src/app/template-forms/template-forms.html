@@ -1,0 +1,90 @@
+<form #UserForm="ngForm" (ngSubmit)="addDetails(UserForm)" style="text-align: center;">
+
+    <h1 style="text-align: center;">Template Forms!</h1>
+
+    <!-- NAME -->
+    <br>
+    <input 
+      #name="ngModel"
+      type="text"
+      required
+      placeholder="Enter the Name"
+      name="name"
+      ngModel>
+
+<span class="error" *ngIf="name.invalid && (name.dirty || name.touched)">        Name is Required
+    </span>
+  <br><br>
+  <input type="email" #email="ngModel" 
+  email
+  placeholder=" Enters the Email" name="email" ngModel>
+
+  <span class="error" *ngIf="email.invalid && email.touched">Please Enters the Valid Email.</span>
+    <!-- PASSWORD -->
+    <br><br>
+    <input 
+      #password="ngModel"
+      type="password"
+      required
+      minlength="5"
+      maxlength="10"
+      placeholder="Enter the Password"
+      name="password"
+      ngModel>
+
+    <!-- REQUIRED -->
+    <span class="error" *ngIf="password.errors?.['required'] && (password.touched || UserForm.submitted)">
+      Password is required
+    </span>
+
+
+    <!-- MIN LENGTH -->
+    <span class="error" *ngIf="password.errors?.['minlength'] && (password.touched || UserForm.submitted)">
+      Minimum 5 characters required
+    </span>
+
+    <!-- MAX LENGTH -->
+    <span class="error" *ngIf="password.errors?.['maxlength'] && (password.touched || UserForm.submitted)">
+      Maximum 10 characters allowed
+    </span>
+
+ 
+
+    <!-- GENDER -->
+    <br><br>
+    <select name="gender" #gender="ngModel" required ngModel>
+        <option value="">Select Gender</option>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+    </select>
+
+    <span class="error" *ngIf="gender.invalid && (gender.touched || UserForm.submitted)">
+        Please Choose Gender
+    </span>
+
+    <!-- RANGE -->
+    <br><br>
+    <input 
+      #range="ngModel"
+      type="range"
+      min="1"
+      max="20"
+      name="range"
+      ngModel
+      required>
+
+    <span class="error" *ngIf="range.invalid && (range.touched || UserForm.submitted)">
+        Please select range
+    </span>
+
+    <!-- BUTTON -->
+    <br><br>
+    <button [disabled]="UserForm.invalid">Add User</button>
+
+</form>
+
+<!-- OUTPUT -->
+<h2>{{userDetails?.name}}</h2>
+<h2>{{userDetails?.password}}</h2>
+<h2>{{userDetails?.gender}}</h2>
+<h2>{{userDetails?.range}}</h2>
